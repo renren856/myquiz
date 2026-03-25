@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>任建光·科学养娃综合测评系统 | 家长版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef7ff 0%, #cfe6f5 100%);
+            font-family: system-ui, 'Segoe UI', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            padding: 20px 16px 40px;
+            color: #043b5c;
+        }
+
+        .app-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 48px 32px 48px 32px;
+            box-shadow: 0 25px 45px -12px rgba(1, 40, 60, 0.35);
+            overflow: hidden;
+        }
+
+        .content-pad {
+            padding: 28px 24px 32px;
+        }
+
+        .welcome-box {
+            text-align: center;
+        }
+
+        .welcome-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0a5c7e;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #136b8d, #0891b2);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .welcome-sub {
+            color: #2c6e8f;
+            font-size: 1rem;
+            margin-bottom: 32px;
+            border-left: 4px solid #2c9cd4;
+            padding-left: 16px;
+            text-align: left;
+            background: #eef4fa;
+            border-radius: 20px;
+            padding: 12px 18px;
+        }
+
+        .btn-primary {
+            background: #0f7b9e;
+            border: none;
+            width: 100%;
+            padding: 18px 10px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+            border-radius: 60px;
+            box-shadow: 0 10px 20px -5px rgba(7, 94, 120, 0.4);
+            transition: 0.2s;
+            cursor: pointer;
+            letter-spacing: 2px;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+            background: #0a637f;
+        }
+
+        .quiz-card {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .progress-area {
+            background: #e1f0f8;
+            padding: 10px 16px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #075a78;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .question-text {
+            font-size: 1.55rem;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #043b52;
+            margin: 16px 0 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin: 10px 0 20px;
+        }
+
+        .option-btn {
+            background: #f8fbfe;
+            border: 1.5px solid #cfe1ec;
+            border-radius: 40px;
+            padding: 16px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: left;
+            color: #145c7a;
+            transition: 0.15s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            line-height: 1.35;
+        }
+
+        .option-prefix {
+            font-weight: 800;
+            background: #cbe4f0;
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            color: #036a8c;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid #8fb9ce;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #116e90;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+        }
+
+        .result-section {
+            padding: 20px 0 8px;
+        }
+
+        .result-type {
+            background: linear-gradient(120deg, #e5f3fc, #cde5f2);
+            border-radius: 44px;
+            padding: 28px 20px;
+            margin-bottom: 32px;
+            text-align: center;
+            border-left: 8px solid #1790b5;
+        }
+
+        .main-type-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #024d6b;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .interpret-block {
+            background: #f6fafd;
+            border-radius: 32px;
+            padding: 20px 22px;
+            margin-bottom: 28px;
+            border: 1px solid #cbe2ef;
+        }
+
+        .interpret-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #0b698b;
+            border-left: 6px solid #2a9bc2;
+            padding-left: 14px;
+            margin-bottom: 20px;
+        }
+
+        .letter-item {
+            margin-bottom: 28px;
+            background: white;
+            border-radius: 28px;
+            padding: 20px 22px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            transition: 0.2s;
+        }
+
+        .letter-head {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #046489;
+            margin-bottom: 12px;
+            border-left: 5px solid #2a9bc2;
+            padding-left: 14px;
+        }
+
+        .letter-quote {
+            font-size: 1.05rem;
+            font-style: italic;
+            color: #2f7e9c;
+            margin: 8px 0 16px;
+            font-weight: 500;
+            background: #eef5fa;
+            padding: 10px 14px;
+            border-radius: 24px;
+            line-height: 1.4;
+        }
+
+        /* 详细内容分段样式 */
+        .letter-detail {
+            margin-top: 12px;
+        }
+        .detail-item {
+            margin: 12px 0;
+            line-height: 1.5;
+            color: #1a5a78;
+            display: flex;
+            gap: 8px;
+        }
+        .detail-num {
+            font-weight: 800;
+            color: #0f799e;
+            min-width: 28px;
+        }
+        .detail-text {
+            flex: 1;
+        }
+
+        .style-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            border: 1px solid #d9e8f2;
+        }
+
+        .style-label {
+            font-weight: 800;
+            font-size: 1rem;
+            color: #0f799e;
+            margin-top: 12px;
+            margin-bottom: 4px;
+        }
+
+        .style-value {
+            color: #1e4d66;
+            line-height: 1.45;
+        }
+
+        .teacher-quote {
+            background: #eef3f9;
+            border-radius: 28px;
+            padding: 16px 20px;
+            margin-top: 16px;
+            font-weight: 500;
+            border-left: 6px solid #0f86ab;
+        }
+
+        .restart-btn {
+            margin: 24px auto 12px;
+            background: #0f7b9e;
+            border: none;
+            padding: 16px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            width: 90%;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .footer-message {
+            background: #eef7fc;
+            border-radius: 28px;
+            padding: 20px 18px;
+            margin-top: 28px;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: #1a5d7a;
+            text-align: center;
+            border: 1px solid #cde2ed;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="appRoot"></div>
+
+<script>
+    // --------------------------------------------------------------
+    // 1. 题库构建 (93题，移除所有(+字母)标记，只保留纯净文本)
+    // --------------------------------------------------------------
+    const questions = [];
+
+    function addQuestion(qText, optAText, optBText, typeA, typeB) {
+        const cleanA = optAText.replace(/\(\+[A-Z]\)/g, '').trim();
+        const cleanB = optBText.replace(/\(\+[A-Z]\)/g, '').trim();
+        questions.push({
+            text: qText,
+            options: [
+                { text: cleanA, addType: typeA },
+                { text: cleanB, addType: typeB }
+            ]
+        });
+    }
+
+    // ========= 第一部分 E/I (1-23) =========
+    const part1Data = [
+        ["在周末，您更倾向于如何安排家庭时间？", "A. 组织一次家庭外出，如去公园、拜访朋友或参加活动，让家庭生活热闹起来。", "B. 安排一些安静的居家活动，如一起看书、看电影或做手工，享受宁静的亲子时光。", "E", "I"],
+        ["当孩子遇到挫折向你倾诉时，你的第一反应是：", "A. 立即与他交谈，通过讨论和提问帮他梳理情绪，边说边想。", "B. 先给他一个拥抱，安静地听他说完，自己思考一下再回应。", "E", "I"],
+        ["在家长群里，您通常是：", "A. 积极参与讨论，发起话题或快速回应他人。", "B. 多数时间默默关注，只在有明确必要信息时才发言。", "E", "I"],
+        ["您认为理想的亲子沟通方式是：", "A. 随时随地、高频次的即兴交流。", "B. 有固定时间、深入且不被打扰的谈心。", "E", "I"],
+        ["在处理孩子的问题时，您更倾向于：", "A. 召集家人一起开个家庭会议，共同讨论。", "B. 先与孩子进行一对一的单独沟通。", "E", "I"],
+        ["参加完一场热闹的亲子活动后，您感觉：", "A. 精力充沛，很享受这种氛围。", "B. 筋疲力尽，需要一些独处时间来恢复。", "E", "I"],
+        ["孩子带朋友来家里玩，您会：", "A. 主动加入他们的游戏，或为他们准备很多活动。", "B. 为他们准备好点心饮料后，就留给他们自己的空间。", "E", "I"],
+        ["当您自己心情不好时，更可能：", "A. 给朋友或伴侣打电话聊一聊，倾诉出来。", "B. 选择自己一个人静静，比如散步、听音乐或看书。", "E", "I"],
+        ["在孩子的生日派对上，您希望：", "A. 越热闹越好，邀请很多小朋友和大朋友。", "B. 只邀请几位至亲好友，举行一个小型温馨的庆祝。", "E", "I"],
+        ["教导孩子时，您更习惯：", "A. 通过对话和互动来进行。", "B. 通过示范和书面指引来进行。", "E", "I"],
+        ["当孩子在学校有了出色的表现，您会：", "A. 立刻高兴地告诉家人和朋友，公开分享这份喜悦。", "B. 私下里对他表示深深的赞许，这可能是一个你们之间的小秘密。", "E", "I"],
+        ["您认为孩子社交能力的培养在于：", "A. 多参加集体活动，结交更多的朋友。", "B. 拥有几个深度的、知心的朋友。", "E", "I"],
+        ["家庭晚餐时间通常是：", "A. 每个人分享自己一天见闻的、热闹的聊天时间。", "B. 一个相对安静，各自品味食物，偶尔交谈的时刻。", "E", "I"],
+        ["当孩子对您的决定有异议时，您会：", "A. 当场就和他进行辩论，把事情说清楚。", "B. 告诉他你需要想一想，稍后再给他答复。", "E", "I"],
+        ["您更喜欢通过什么方式了解孩子的学校生活？", "A. 直接问他，或者从他的朋友、老师那里打听。", "B. 通过观察他的情绪、检查他的作业和作品来了解。", "E", "I"],
+        ["在陪伴孩子游戏时，您通常是：", "A. 游戏的积极参与者和主导者。", "B. 一个安静的观察者和陪伴者，在他需要时提供帮助。", "E", "I"],
+        ["您觉得自己的能量像：", "A. 太阳能电池板，与人互动时充满电。", "B. 充电电池，需要独处时间来恢复电力。", "E", "I"],
+        ["当孩子沉默寡言时，您通常会：", "A. 主动询问，担心他是不是遇到了什么困难。", "B. 理解他可能需要安静，给他空间，等他主动开口。", "E", "I"],
+        ["您更欣赏孩子的哪种特质？", "A. 活泼开朗，善于交际。", "B. 沉静专注，有丰富的内心世界。", "E", "I"],
+        ["规划家庭旅行时，关于行程安排您更倾向于：", "A. 把行程排满，体验各种活动和社交。", "B. 留出大量自由时间，用于放松和深度体验。", "E", "I"],
+        ["在孩子面前表达爱意，您倾向于：", "A. 经常用语言和肢体动作（拥抱、亲吻）来表达。", "B. 通过细致的照顾和默默的行动来表达。", "E", "I"],
+        ["当您自己需要学习新的育儿知识时，更喜欢：", "A. 参加讲座、工作坊，或与他人讨论。", "B. 自己看书、查资料、看线上课程。", "E", "I"],
+        ["您认为一个“理想的家”应该：", "A. 是一个经常有朋友和亲人来访的、开放的空间。", "B. 是一个可以远离外界打扰的、私密的港湾。", "E", "I"]
+    ];
+    part1Data.forEach(p => addQuestion(p[0], p[1], p[2], p[3], p[4]));
+
+    // ========= 第二部分 S/N (24-46) =========
+    const part2Data = [
+        ["当您给孩子选择课外书时，更看重：", "A. 书籍的内容是否贴近现实生活，有实用的知识和具体的细节。", "B. 书籍是否能激发想象力，讲述新奇的概念或有深度的隐喻。", "S", "N"],
+        ["在评价孩子的一天时，您通常会问：", "A. “今天在学校具体学了哪几个生词？”“体育课跑了多少米？”", "B. “今天学的数学知识让你想到了什么？”“这个故事告诉我们什么道理？”", "S", "N"],
+        ["对于孩子的未来，您更常思考：", "A. 如何帮他打好基础，掌握切实可用的技能，一步一个脚印。", "B. 他未来有哪些发展的可能性，会成为怎样一个与众不同的人。", "S", "N"],
+        ["当孩子完成一个手工作品后，您的评价更侧重于：", "A. “这个房子的结构很稳固，颜色涂得很均匀。”", "B. “这个房子的设计很有创意，它背后一定有个有趣的故事。”", "S", "N"],
+        ["在制定家庭旅行计划时，您更倾向于：", "A. 一份详细的时间表和景点清单，确保能体验到所有经典项目。", "B. 一个大致的方向，留出足够的自由探索时间，期待意外惊喜。", "S", "N"],
+        ["孩子画了一幅看似杂乱无章的画，你会说：", "A. “你画的这是什么？能告诉我这些线条和颜色代表什么吗？”", "B. “这幅画充满了动感！它让我想到了风暴/狂欢节…”", "S", "N"],
+        ["在教导孩子一项新技能（如骑自行车）时，您会：", "A. 先讲解并示范具体的步骤和动作要领，让他一步步模仿。", "B. 先解释骑车的原理和乐趣，鼓励他找到自己的感觉和节奏。", "S", "N"],
+        ["您更愿意给孩子讲哪类故事？", "A. 基于真实事件、历史或日常生活细节的故事。", "B. 童话、神话、科幻等充满幻想和未来感的故事。", "S", "N"],
+        ["当孩子提出一个天马行空的想法时（比如用云朵做糖果），您会：", "A. 告诉他这个想法不切实际，云朵是水蒸气做的。", "B. 顺着他的想象聊下去：“哇，那会是什么味道的呢？”", "S", "N"],
+        ["您认为孩子学习知识最重要的是：", "A. 掌握扎实的基础和准确的事实。", "B. 理解知识之间的关联，并能够举一反三。", "S", "N"],
+        ["在挑选玩具时，您更倾向于选择：", "A. 模拟真实世界的玩具（如厨具套装、医生工具箱）。", "B. 能够自由建构和创造的玩具（如乐高、磁力片、科幻模型）。", "S", "N"],
+        ["当孩子犯错时，您更倾向于：", "A. 指出他具体错在哪里，以及如何改正。", "B. 引导他思考这个错误背后的原因和可能带来的后果。", "S", "N"],
+        ["您更看重孩子具备哪种能力？", "A. 观察入微、注重细节、动手能力强。", "B. 富有想象力、善于联想、能看到大局。", "S", "N"],
+        ["在解释一个复杂概念（如“时间”）时，您会：", "A. 用手表、日历等具体工具来演示。", "B. 用比喻、故事或哲学性的语言来描述。", "S", "N"],
+        ["您如何理解“成功”的人生？", "A. 拥有稳定的工作、和睦的家庭和可观的财富。", "B. 不断实现自我价值，体验生命的各种可能性，对社会产生影响力。", "S", "N"],
+        ["当家庭出现矛盾时，您更关注：", "A. 矛盾的具体事件和事实本身。", "B. 矛盾背后各方的感受和深层需求。", "S", "N"],
+        ["您希望孩子记忆中的童年是：", "A. 由无数个具体、温馨、真实的日常片段组成的。", "B. 充满奇思妙想、探索和无限可能的。", "S", "N"],
+        ["在表扬孩子时，您更常说：", "A. “你这次考试得了95分，真棒！”", "B. “我看到你在学习过程中表现出的探索精神，真令人赞赏！”", "S", "N"],
+        ["对于学校老师的教学方法，您更关注：", "A. 老师是否把知识点讲得清晰、准确、有条理。", "B. 老师是否能激发孩子的学习兴趣和批判性思维。", "S", "N"],
+        ["当孩子对未来职业有憧憬时，您会：", "A. 帮他分析这个职业的具体工作内容、收入和发展路径。", "B. 鼓励他追求自己的热情，并探讨这个职业可能带来的改变。", "S", "N"],
+        ["您认为“经验”的重要性在于：", "A. 它提供了被验证过的、可靠的行事方法。", "B. 它是产生新想法和洞见的基础。", "S", "N"],
+        ["在家庭决策中（如买房、搬家），您更依赖：", "A. 实实在在的数据、预算和现有条件。", "B. 对未来的展望、房子的潜力和带给家人的感觉。", "S", "N"],
+        ["您觉得养育孩子更像：", "A. 精心培育一株植物，需要按照它的生长规律浇水施肥。", "B. 探索一片未知的森林，每一步都充满新奇和发现。", "S", "N"]
+    ];
+    part2Data.forEach(p => addQuestion(p[0], p[1], p[2], p[3], p[4]));
+
+    // ========= 第三部分 T/F (47-69) =========
+    const part3Data = [
+        ["孩子因为同学都有某款昂贵的玩具而也想要，您会如何回应？", "A. 与他分析这个玩具的性价比、我们的预算以及“别人有我也要有”这种心态的不合理性。", "B. 表示理解他想要合群和被认可的感受，然后温和地解释为什么不能买，并寻找替代方案。", "T", "F"],
+        ["当孩子和其他小伙伴吵架后哭着来找你，你的首要目标是：", "A. 帮他分析事情的是非对错，找到解决问题的方法。", "B. 先安抚他的情绪，让他感觉被理解和支持。", "T", "F"],
+        ["在批评孩子时，您认为最重要的是：", "A. 指出错误行为的客观后果和逻辑，确保他明白其中的道理。", "B. 注意批评的措辞和场合，保护他的自尊心，让他感受到批评背后的关爱。", "T", "F"],
+        ["您更希望孩子成为一个什么样的人？", "A. 公正、有逻辑、能力强、有决断力的人。", "B. 善良、有同情心、人际关系和谐、体贴他人的人。", "T", "F"],
+        ["当家庭规则被打破时，您首先想到的是：", "A. 执行预设的后果，保持规则的公平和一致性。", "B. 了解孩子打破规则的原因和情绪，再决定如何处理。", "T", "F"],
+        ["在两个孩子发生争执时，您通常会：", "A. 扮演法官，调查事实，然后做出一个公平的裁决。", "B. 扮演调解员，努力让双方都感到被倾听，并重归于好。", "T", "F"],
+        ["孩子选择了一个您认为没有前途的兴趣班，您会：", "A. 直接摆出数据和事实，告诉他为什么这是一个不好的选择。", "B. 首先肯定他的热情，再委婉地和他探讨这个选择的利与弊。", "T", "F"],
+        ["您认为孩子在学校什么更重要？", "A. 学习效率和学习目标的达成。", "B. 同学之间的和谐与凝聚力。", "T", "F"],
+        ["当家人做出一个您认为不明智的决定时，您更可能：", "A. 直接、客观地指出这个决定的缺陷和风险。", "B. 委婉地表达担心，并优先考虑不要伤害彼此的感情。", "T", "F"],
+        ["在给予孩子奖励时，您更倾向于：", "A. 根据他达成的客观成就或表现来奖励，如考试分数、比赛名次。", "B. 根据他付出的努力、表现出的态度和进步来奖励。", "T", "F"],
+        ["您认为严格的纪律对孩子：", "A. 非常必要，有助于他们理解现实世界的运行规则。", "B. 需要适度，过度的严厉会伤害亲子关系和孩子的内心。", "T", "F"],
+        ["当孩子因为“不公平”而抱怨时，您会：", "A. 和他一起分析这件事是否真的在逻辑上不公平。", "B. 关注他因为感到不公平而产生的失落或愤怒情绪。", "T", "F"],
+        ["在朋友面前，您通常如何评价自己的孩子？", "A. 客观地列举他的优点和需要改进的缺点。", "B. 更多地描述他的可爱之处和让自己感动的瞬间。", "T", "F"],
+        ["您认为在家庭中，“讲道理”和“顾感情”哪个更重要？", "A. 道理更重要，对事不对人才能维持长久的和谐。", "B. 感情更重要，家和万事兴，感情是家庭的基础。", "T", "F"],
+        ["当孩子受伤时（无论是身体还是情感），您的第一句话通常是：", "A. “怎么回事？”（了解事实）", "B. “你还好吗？”/“一定很疼吧？”（共情安抚）", "T", "F"],
+        ["您更欣赏孩子的哪种行为？", "A. 通过逻辑推理，独立解决了一个难题。", "B. 主动去安慰和帮助一个正在难过的小伙伴。", "T", "F"],
+        ["在分配家务时，您认为应该：", "A. 按照能力公平分配，谁更擅长谁做。", "B. 考虑每个人的意愿和感受，轮流做大家都不喜欢的家务。", "T", "F"],
+        ["对于孩子的哭泣，您的看法是：", "A. 哭泣是解决问题之后才能停止的情绪宣泄。", "B. 哭泣本身就需要被尊重和接纳，情绪平复了才能解决问题。", "T", "F"],
+        ["您认为理想的家庭氛围是：", "A. 一个高效、有序、讲理的小型组织。", "B. 一个温暖、有爱、充满支持的情感港湾。", "T", "F"],
+        ["当配偶的教育方式与您不同时，您会：", "A. 直接与他/她辩论，用事实和逻辑证明自己的方法更有效。", "B. 尝试理解他/她背后的用心，寻找一个双方都能接受的折中方案。", "T", "F"],
+        ["您如何帮助孩子建立价值观？", "A. 通过辩论和案例分析，让他理解各种价值观背后的逻辑。", "B. 通过讲述美德故事和身教，让他从情感上认同这些价值观。", "T", "F"],
+        ["在做出一个影响全家的决定时，您最终更依赖：", "A. 利弊分析表和客观数据。", "B. 家人的感受和整体幸福感。", "T", "F"],
+        ["您觉得“爱”在教育中的角色是：", "A. 重要的背景和支持，但原则和规矩是主干。", "B. 教育的核心和基石，一切方法和规矩都应以爱为出发点。", "T", "F"]
+    ];
+    part3Data.forEach(p => addQuestion(p[0], p[1], p[2], p[3], p[4]));
+
+    // ========= 第四部分 J/P (70-93) =========
+    const part4Data = [
+        ["关于孩子的假期作业，您的看法是：", "A. 最好在假期开始时就制定一个计划表，按时完成，这样后期可以无忧无虑地玩。", "B. 假期是放松的时候，作业只要在开学前完成即可，可以灵活安排。", "J", "P"],
+        ["家里玩具和书籍的收纳，您倾向于：", "A. 有固定的位置和分类，并要求孩子用完归位。", "B. 只要大体整洁即可，允许创作中的项目暂时摊开，更注重使用的便利性。", "J", "P"],
+        ["对于突如其来的家庭活动邀请，您的反应是：", "A. 感到有些被打扰，因为打乱了原有计划，需要时间调整。", "B. 感到惊喜和期待，乐于接受这种即兴的乐趣。", "J", "P"],
+        ["您认为给孩子定下的规矩：", "A. 一旦制定，就应该严格遵守，例外越少越好。", "B. 可以根据具体情况和孩子的状态灵活调整。", "J", "P"],
+        ["在教导孩子时，您更倾向于：", "A. 给出清晰、明确的指令和步骤。", "B. 提供多种选择，鼓励他自己去尝试和发现。", "J", "P"],
+        ["您自己的工作和生活日常通常是：", "A. 有计划、有条理的，喜欢事情按预期发展。", "B. 灵活的、随性的，喜欢应对各种新的变化。", "J", "P"],
+        ["当孩子的生活节奏（如作息、吃饭）被打乱时，您会：", "A. 感到非常焦虑，并尽力尽快恢复秩序。", "B. 觉得是常态，适应一下就好了。", "J", "P"],
+        ["在给孩子买衣服时，您会：", "A. 在换季前就规划好，一次性购买当季所需。", "B. 看到喜欢的或者有需要时才随时购买。", "J", "P"],
+        ["您认为“最后期限”是：", "A. 一个需要严格遵守的、严肃的承诺。", "B. 一个灵活的参考线，稍微提前一点完成即可。", "J", "P"],
+        ["家庭旅行前，您会提前多久开始准备行李和行程？", "A. 至少提前几天就开始详细准备清单。", "B. 临行前一晚或者当天才开始准备。", "J", "P"],
+        ["当孩子提出一个临时的、但很有吸引力的建议（如“我们现在去看电影吧”），您会：", "A. 通常拒绝，因为这会打乱计划，或者要求他下次提前说。", "B. 如果条件允许，很乐意接受这个即兴的提议。", "J", "P"],
+        ["您如何管理孩子的屏幕时间？", "A. 有明确、固定的时间规定（如每天30分钟）。", "B. 有一个大致的框架，但会根据当天活动内容灵活调整。", "J", "P"],
+        ["在处理一堆家务和琐事时，您喜欢：", "A. 列一个清单，完成一项划掉一项，享受任务被清零的感觉。", "B. 同时处理几件事，哪件有灵感就先做哪件。", "J", "P"],
+        ["您认为孩子的时间管理能力：", "A. 非常重要，需要从小刻意培养。", "B. 可以随着年龄增长慢慢习得，不必过于焦虑。", "J", "P"],
+        ["对于家庭未来的重大安排（如升学、换房），您倾向于：", "A. 尽早规划，并一步步朝着目标努力。", "B. 等到时机更成熟时再做决定，保留多种可能性。", "J", "P"],
+        ["当计划被迫改变时，您更可能感到：", "A. 挫败和压力。", "B. 新鲜和刺激。", "J", "P"],
+        ["您更喜欢哪种类型的游戏或娱乐？", "A. 有明确规则和目标的（如棋类、闯关游戏）。", "B. 开放式的、自由创造的（如沙盒游戏、角色扮演）。", "J", "P"],
+        ["在给孩子零花钱的规定上，您倾向于：", "A. 有明确的额度、发放时间和使用规则。", "B. 大致给一个范围，允许他根据需求和你商量。", "J", "P"],
+        ["您如何看待“混乱”？", "A. 是缺乏计划和自律的表现，应该尽量避免。", "B. 是创造力和活力的副产品，可以接受。", "J", "P"],
+        ["当孩子做事情拖沓时，您通常会：", "A. 不断提醒他时间，催促他加快速度。", "B. 给他一个最终时间点，让他自己掌握节奏。", "J", "P"],
+        ["您认为“完美”的生活是：", "A. 一切尽在掌握，井井有条的生活。", "B. 充满意外之喜和自由探索的生活。", "J", "P"],
+        ["在学习新事物上，您希望孩子养成：", "A. 系统化、按部就班的学习习惯。", "B. 凭兴趣驱动、发散式探索的学习方式。", "J", "P"],
+        ["如果孩子用与您预期不同的方法成功解决了问题，您会：", "A. 肯定他的结果，但会建议他下次试试更高效/正确的方法。", "B. 大力表扬他的创造性和独立思考能力。", "J", "P"],
+        ["当孩子的发展轨迹与您预设的期望不符时，您会：", "A. 感到焦虑，并努力引导他回到“正轨”。", "B. 感到好奇，并愿意调整自己的期望，去观察他会走向何方。", "J", "P"]
+    ];
+    part4Data.forEach(p => addQuestion(p[0], p[1], p[2], p[3], p[4]));
+
+    // --------------------------------------------------------------
+    // 2. 风格解读库 (完全保留原文件内容)
+    // --------------------------------------------------------------
+    const fullStyleMap = {
+        "ISTJ": "ISTJ 规则型家长\n\n性格特质：严谨务实，重视规则与秩序，以身作则，责任感强。\n教育特点：强调习惯与责任，通过清晰规矩培养自律与担当。\n亲子关系：用行动表达爱，要求明确，信任建立在承诺上。\n沟通模式：直接讲事实重效率，不喜情感渲染，就事论事。\n核心优势：可靠守信，为孩子提供稳定有序的成长环境。\n适合职业：行政管理、财务、工程、军警、质检。\n建光老师解读：以规则为基石，用秩序与责任守护孩子踏实成长。",
+        "ISFJ": "ISFJ 保姆型家长\n\n性格特质：温和细致，默默付出，记住孩子所有需求，忠诚可靠。\n教育特点：通过无微不至的照顾营造安全感，重视传统仪式。\n亲子关系：极度保护，易过度照顾，孩子后知后觉父母辛劳。\n沟通模式：委婉怕冲突，用行动代替说教，隐藏自身疲惫。\n核心优势：无私奉献，营造温暖家庭氛围，关注每个细节。\n适合职业：护理、幼教、图书管理、社工、营养师。\n建光老师解读：以温柔为铠甲，用默默付出撑起孩子的安全感港湾。",
+        "ESTJ": "ESTJ 领导型家长\n\n性格特质：强势果断，掌控力强，追求效率和结果，家庭总指挥。\n教育特点：严格纪律与明确标准，培养执行力和竞争意识。\n亲子关系：权威型，赏罚分明，要求孩子出类拔萃抗挫力强。\n沟通模式：命令式快速决策，常用“你应该”，不容反驳。\n核心优势：高效组织，帮助孩子建立规则意识和目标感。\n适合职业：企业管理、法务、项目总监、军官。\n建光老师解读：以领导力为指引，用严格与高效锻造孩子的竞争力。",
+        "ESFJ": "ESFJ 面子型家长\n\n性格特质：热情热心，重视人际关系，把家庭体面放在首位。\n教育特点：孩子要懂礼貌有出息，获得社会认可，注重家教。\n亲子关系：喜欢组织活动，在意他人评价，易与别家比较。\n沟通模式：爱说教强调“别人怎么看”，情感外露重氛围。\n核心优势：营造热闹家庭氛围，重视礼节与人际和谐。\n适合职业：公关、行政、销售、婚庆策划。\n建光老师解读：以体面为追求，用社交与礼节助力孩子融入社会。",
+        "ISTP": "ISTP 效能式家长\n\n性格特质：冷静理性，擅长解决问题，给孩子充分自由探索。\n教育特点：教会实际技能和独立能力，少说多做，注重实操。\n亲子关系：放手型，尊重孩子独立探索，情感回应简洁。\n沟通模式：简短就事论事，不擅长安慰但提供实际帮助。\n核心优势：冷静高效，关键时刻可靠，培养动手能力。\n适合职业：工程师、技术维修、体育教练、建筑师。\n建光老师解读：以实效为核心，用实操与放手培养孩子的独立解决力。",
+        "ISFP": "ISFP 园丁型家长\n\n性格特质：随和敏锐，审美力强，喜欢沉浸当下，尊重天性。\n教育特点：尊重孩子天性，提供阳光耐心，不强迫修剪成长。\n亲子关系：平等陪伴，不强迫，能给孩子极高情绪价值。\n沟通模式：轻声细语，用艺术共情，厌恶冲突与强压。\n核心优势：温柔接纳，保护孩子独特性和内在感受。\n适合职业：艺术设计、音乐治疗、园艺、儿童疗愈。\n建光老师解读：以陪伴为养分，用耐心与接纳守护孩子的天性生长。",
+        "ESTP": "ESTP 随性型家长\n\n性格特质：爱行动不拘小节，享受即兴乐趣，是孩子的玩伴。\n教育特点：世界是游乐场，在尝试中学习，少被规则束缚。\n亲子关系：朋友式亲子，鼓励大胆尝试，约束力较弱。\n沟通模式：直接幽默，行动先于语言，受不了长篇大论。\n核心优势：灵活应变，激发孩子探索欲和适应力。\n适合职业：销售、创业、户外拓展、紧急救援。\n建光老师解读：以随性为态度，用体验与玩乐激发孩子的探索天性。",
+        "ESFP": "ESFP 享乐型家长\n\n性格特质：热情开朗，追求新鲜体验，把开心放在首位。\n教育特点：童年就要快乐，孩子开心比成绩重要，注重体验。\n亲子关系：像“大朋友”，常吃喝玩乐，边界感较模糊。\n沟通模式：声情并茂爱赞美，回避沉重话题，营造欢乐。\n核心优势：活力四射，带给孩子乐观和丰富的生活体验。\n适合职业：演艺、餐饮、旅游、儿童娱乐。\n建光老师解读：以快乐为宗旨，用活力与体验点亮孩子的童年时光。",
+        "INTJ": "INTJ 战略型家长\n\n性格特质：理性独立，长线思维，重视逻辑和效率，深谋远虑。\n教育特点：系统工程，从小规划路径，培养核心竞争力。\n亲子关系：高标准，看重未来潜力，情感内敛全力支持。\n沟通模式：逻辑碾压，鼓励独立思考，讨厌情绪化表达。\n核心优势：深谋远虑，帮孩子构建长远能力和视野。\n适合职业：科研、战略咨询、金融、高管。\n建光老师解读：以战略为格局，用长线规划赋能孩子的未来发展。",
+        "INTP": "INTP 启迪型家长\n\n性格特质：冷静爱思考，包容不同观点，鼓励孩子提问探索。\n教育特点：教会孩子如何思考，而非思考什么，重视逻辑。\n亲子关系：平等探讨，像“知识合伙人”，精神交流深入。\n沟通模式：讲原理喜欢“为什么”，容忍辩论鼓励反驳。\n核心优势：思辨启蒙，培养孩子批判性和创造性思维。\n适合职业：学术研究、IT、哲学、教育创新。\n建光老师解读：以思考为钥匙，用思辨与探索开启孩子的智慧大门。",
+        "ENTJ": "ENTJ 教练型家长\n\n性格特质：自信果决，执行力强，天生领导者，目标驱动。\n教育特点：挑战与激励，培养领导力和韧性，重结果。\n亲子关系：高标准高期待，要求独立，用里程碑鼓励。\n沟通模式：指令清晰直接批评，看重结果和复盘优化。\n核心优势：目标驱动，激发孩子潜能和抗挫力。\n适合职业：高管、律师、创业者、军官。\n建光老师解读：以激励为动力，用挑战与目标挖掘孩子的无限潜能。",
+        "ENTP": "ENTP 辩论型家长\n\n性格特质：爱新事物，喜欢智力交锋，不按常理出牌。\n教育特点：规则是用来打破的，孩子要有批判精神。\n亲子关系：亦父亦友享受辩论，情感起伏较大但真诚。\n沟通模式：喜欢抬杠、假设性问题，鼓励挑战权威。\n核心优势：思维敏捷，培养孩子独立见解和应变能力。\n适合职业：创意总监、媒体、法律辩论、市场策划。\n建光老师解读：以思辨为乐趣，用辩论与创新塑造孩子的独立思维。",
+        "INFJ": "INFJ 贵人型家长\n\n性格特质：有使命感，敏锐洞察孩子潜力，深沉富有远见。\n教育特点：发现独特使命，引路人，重视价值观传递。\n亲子关系：深刻情感连接，对孩子有独特期待与支持。\n沟通模式：善于倾听，常聊人生意义，支持理想主义。\n核心优势：洞察天赋，给予精神引领和方向感。\n适合职业：心理咨询、教育规划、NGO、作家。\n建光老师解读：以洞察为天赋，用精神引领照亮孩子的人生方向。",
+        "INFP": "INFP 和谐型家长\n\n性格特质：柔软理想主义，极力避免冲突，尊重独特性。\n教育特点：孩子最需要被理解和接纳，内在价值更重要。\n亲子关系：以孩子感受为先，易妥协，边界模糊但充满爱。\n沟通模式：委婉共情，回避强硬，鼓励表达情绪。\n核心优势：包容接纳，保护孩子内心世界和价值观。\n适合职业：艺术创作、社工、教育、人文研究。\n建光老师解读：以和谐为初心，用包容与理解守护孩子的内心世界。",
+        "ENFJ": "ENFJ 导师型家长\n\n性格特质：热情洋溢，感染力强，善于发现他人优点。\n教育特点：点燃火焰，帮助孩子成为最好自己且关怀他人。\n亲子关系：亦师亦友，重视家庭会议，对品德要求高。\n沟通模式：善于鼓励，用故事榜样引导，共情力强。\n核心优势：激励成长，塑造品格，营造积极氛围。\n适合职业：教师、HR、咨询顾问、公益组织。\n建光老师解读：以引导为使命，用鼓励与品格成就孩子的自我成长。",
+        "ENFP": "ENFP 灵感型家长\n\n性格特质：热情好奇，充满可能性，带孩子探索多元体验。\n教育特点：世界是待探索的奇迹，保护灵感和好奇心。\n亲子关系：玩伴+拉拉队，情绪起伏大但总能带来惊喜。\n沟通模式：天马行空爱讲故事，不擅严格约束但激发兴趣。\n核心优势：创意无限，点燃孩子探索欲和想象力。\n适合职业：创意产业、品牌策划、自媒体、教育创新。\n建光老师解读：以创意为翅膀，用好奇与灵感点亮孩子的多元成长之路。"
+    };
+
+    const letterMap = {
+        E: "E — 外向\n能量，来自人海。\n我不是话多，我是在思考中发声；人越多，电越满。\n1. 核心关注点： 关注外部世界，能量来源于与他人的互动、活动、外部环境。\n2. 行为特点： 喜欢表达，边想边说；社交后感到精力充沛；偏好团队协作，不喜欢长时间独处。\n3. 沟通风格： 语速较快，乐于分享，范围广泛，善于活跃气氛。\n4. 优势： 善于建立人脉，推动团队互动，行动力强。\n5. 一句话点睛： 我通过交流来思考，通过互动来充电。",
+        I: "I — 内向\n能量，来自内心。\n我不是孤僻，我是在安静中蓄力；独处，是我最好的充电器。\n1. 核心关注点： 关注内心世界，能量来源于独处、反思、内部思考。\n2. 行为特点： 先想后说，需要时间组织语言；深度社交，喜欢少数亲密关系；长时间社交后需要独处“充电”。\n3. 沟通风格： 表达精炼，偏好书面或一对一交流，善于倾听。\n4. 优势： 深度思考能力强，专注力高，善于独立解决问题。\n5. 一句话点睛： 我通过内省来沉淀，通过独处来蓄能。",
+        S: "S — 实感\n看见脚下的路。\n我相信看得见、摸得着的事实；细节里藏着真相，经验里藏着智慧。\n1. 核心关注点： 通过五感获取信息，关注现实、具体、当下、可验证的事实。\n2. 行为特点： 喜欢具体例子，相信经验；注重步骤与顺序，务实可靠；对新事物持谨慎态度，需看到实际价值。\n3. 沟通风格： 表达清晰具体，偏好有数据、有案例的沟通，善于回答“怎么做”。\n4. 优势： 执行力强，注重细节，落地能力强，善于维护已有系统。\n5. 一句话点睛： 我信任经验与事实，在现实中稳步前行。",
+        N: "N — 直觉\n看见远方的光。\n我关注“还可能是什么”；想象力，是我抵达未来的地图。\n1. 核心关注点： 通过联想与洞察获取信息，关注可能性、模式、概念、未来趋势。\n2. 行为特点： 喜欢新点子，跳跃式思考；关注整体趋势，不纠结细节；对重复性工作容易感到枯燥。\n3. 沟通风格： 表达富有想象力，偏好概念和意义，善于回答“为什么”和“如果……会怎样”。\n4. 优势： 创新力强，善于看到机遇，擅长战略思考与前瞻布局。\n5. 一句话点睛： 我追随灵感与可能，在想象中探索未来。",
+        T: "T — 思维\n用逻辑丈量世界。\n我问“这合理吗”；公平与原则，是我做决定的准绳。\n1. 核心关注点： 以客观事实、因果关系、逻辑一致性为依据做出决策。\n2. 行为特点： 直接指出问题，重视公平；决策时优先考虑逻辑后果，而非个人感受；习惯性问“这合理吗”。\n3. 沟通风格： 简洁、理性，注重逻辑链条，有时被认为“不近人情”，但追求客观公正。\n4. 优势： 维持系统公正，善于解决复杂逻辑问题，决策果断。\n5. 一句话点睛： 我以逻辑为尺，以原则为锚。",
+        F: "F — 情感\n用心感知温度。\n我问“这对大家好吗”；和谐与共情，是我做决定的指南针。\n1. 核心关注点： 以个人价值观、对他人影响、共情为依据做出决策。\n2. 行为特点： 重视人际关系，愿意照顾他人感受；决策时优先考虑“是否对大家有益”；习惯性问“这会伤害到谁”。\n3. 沟通风格： 委婉、富有感染力，善于表达欣赏与支持，善于凝聚团队。\n4. 优势： 维护和谐氛围，关注人文关怀，提升团队凝聚力。\n5. 一句话点睛： 我以共情为桥，以和谐为本。",
+        J: "J — 判断\n把生活装进计划表。\n我喜欢做完一件事，再去做下一件；规划，让我感到安稳。\n1. 核心关注点： 以计划、条理、确定性的方式应对外部世界，喜欢有结论的状态。\n2. 行为特点： 喜欢清单，习惯提前决定；追求任务完成，视截止日期为动力；对突发变化容易感到压力。\n3. 沟通风格： 表达有结构，偏好有议程、有时间节点的会议，喜欢明确结论。\n4. 优势： 可靠、守时、推进事情有闭环，善于建立秩序。\n5. 一句话点睛： 我以规划为盾，以完成为荣。",
+        P: "P — 感知\n把生活过成探索。\n我喜欢保持选择，随时调整方向；灵活，是我应对变化的底气。\n1. 核心关注点： 以灵活、开放、保持弹性的方式应对外部世界，喜欢收集信息后再决定。\n2. 行为特点： 喜欢探索，习惯“到时候再看”；适应力强，把截止日期视为“提醒”而非压力；对长期固定安排容易感到束缚。\n3. 沟通风格： 表达开放，偏好头脑风暴，不喜欢过早下结论，善于即兴发挥。\n4. 优势： 灵活、好奇心强、善于应对变化，适应力强。\n5. 一句话点睛： 我以开放为帆，以好奇为桨。"
+    };
+
+    // --------------------------------------------------------------
+    // 3. 状态管理 & 渲染逻辑
+    // --------------------------------------------------------------
+    let answers = new Array(93).fill(null);
+    let currentIndex = 0;
+    let quizStarted = false;
+
+    const appRoot = document.getElementById('appRoot');
+
+    function renderWelcome() {
+        appRoot.innerHTML = `
+            <div class="content-pad welcome-box">
+                <div class="welcome-title">欢迎你来到任建光老师研发的<br>科学养娃综合测评系统家长版</div>
+                <div class="welcome-sub">通过93道精准题目，发现你的养育风格，科学提升育儿方法。</div>
+                <button class="btn-primary" id="startBtn">开始测评</button>
+            </div>
+        `;
+        document.getElementById('startBtn')?.addEventListener('click', () => {
+            answers = new Array(93).fill(null);
+            currentIndex = 0;
+            quizStarted = true;
+            renderQuestion();
+        });
+    }
+
+    function renderQuestion() {
+        if (currentIndex >= questions.length) {
+            computeAndShowResult();
+            return;
+        }
+        const q = questions[currentIndex];
+        const progress = `${currentIndex+1} / ${questions.length}`;
+        appRoot.innerHTML = `
+            <div class="content-pad quiz-card">
+                <div class="progress-area">📋 ${progress}</div>
+                <div class="question-text">${escapeHtml(q.text)}</div>
+                <div class="options">
+                    <div class="option-btn" data-type="${q.options[0].addType}">
+                        <span class="option-prefix">A</span>
+                        <span>${escapeHtml(q.options[0].text)}</span>
+                    </div>
+                    <div class="option-btn" data-type="${q.options[1].addType}">
+                        <span class="option-prefix">B</span>
+                        <span>${escapeHtml(q.options[1].text)}</span>
+                    </div>
+                </div>
+                <div class="nav-buttons">
+                    <div class="nav-btn" id="prevBtn">◀ 上一题</div>
+                </div>
+            </div>
+        `;
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const chosenType = btn.getAttribute('data-type');
+                answers[currentIndex] = chosenType;
+                if (currentIndex + 1 < questions.length) {
+                    currentIndex++;
+                    renderQuestion();
+                } else {
+                    computeAndShowResult();
+                }
+            });
+        });
+        const prevBtn = document.getElementById('prevBtn');
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    renderQuestion();
+                }
+            });
+        }
+    }
+
+    // 辅助函数：将解读文本按数字序号分段
+    function formatLetterDetail(text) {
+        // 文本包含数字序号，如 "1. 核心关注点： ...\n2. 行为特点：..."
+        const lines = text.split('\n').filter(l => l.trim().length > 0);
+        let items = [];
+        for (let line of lines) {
+            const match = line.match(/^(\d+)\.\s*(.*)/);
+            if (match) {
+                items.push({ num: match[1], content: match[2] });
+            } else if (line.includes('一句话点睛')) {
+                items.push({ num: '✨', content: line });
+            } else {
+                // 其他（如标题行已在外部处理，这里不会出现）
+                items.push({ num: '', content: line });
+            }
+        }
+        if (items.length === 0) return `<div>${escapeHtml(text)}</div>`;
+        return items.map(item => `
+            <div class="detail-item">
+                <div class="detail-num">${item.num ? item.num + '.' : '•'}</div>
+                <div class="detail-text">${escapeHtml(item.content)}</div>
+            </div>
+        `).join('');
+    }
+
+    function computeAndShowResult() {
+        let eCount = 0, iCount = 0, sCount = 0, nCount = 0, tCount = 0, fCount = 0, jCount = 0, pCount = 0;
+        for (let i = 0; i < answers.length; i++) {
+            const a = answers[i];
+            if (a === 'E') eCount++;
+            else if (a === 'I') iCount++;
+            else if (a === 'S') sCount++;
+            else if (a === 'N') nCount++;
+            else if (a === 'T') tCount++;
+            else if (a === 'F') fCount++;
+            else if (a === 'J') jCount++;
+            else if (a === 'P') pCount++;
+        }
+        const typeEI = eCount >= iCount ? 'E' : 'I';
+        const typeSN = sCount >= nCount ? 'S' : 'N';
+        const typeTF = tCount >= fCount ? 'T' : 'F';
+        const typeJP = jCount >= pCount ? 'J' : 'P';
+        const mbti = typeEI + typeSN + typeTF + typeJP;
+        
+        const styleTextRaw = fullStyleMap[mbti] || `${mbti} 家长 (风格解读待补充)`;
+        const firstLine = styleTextRaw.split('\n')[0];
+        const parentTypeDisplay = firstLine.trim();
+        
+        const scores = { E: eCount, I: iCount, S: sCount, N: nCount, T: tCount, F: fCount, J: jCount, P: pCount };
+        
+        const letters = [typeEI, typeSN, typeTF, typeJP];
+        let lettersHtml = '';
+        for (let ch of letters) {
+            const content = letterMap[ch] || `${ch} 维度解读缺失`;
+            const lines = content.split('\n');
+            const headLine = lines[0]; // 如 "E — 外向"
+            const headWithScore = `${headLine}（${scores[ch]}分）`;
+            const quoteLine = lines[1] || ''; // 第二行是能量来源的那句
+            const detailText = lines.slice(2).join('\n'); // 剩下的详细内容
+            
+            lettersHtml += `
+                <div class="letter-item">
+                    <div class="letter-head">${escapeHtml(headWithScore)}</div>
+                    <div class="letter-quote">${escapeHtml(quoteLine)}</div>
+                    <div class="letter-detail">
+                        ${formatLetterDetail(detailText)}
+                    </div>
+                </div>
+            `;
+        }
+        
+        // 风格解读内容格式化
+        const styleLines = styleTextRaw.split('\n');
+        let styleHtml = '';
+        for (let line of styleLines) {
+            if (line.startsWith('建光老师解读')) {
+                styleHtml += `<div class="teacher-quote">${escapeHtml(line)}</div>`;
+            } else if (line.includes('：')) {
+                const parts = line.split('：');
+                const label = parts[0];
+                const value = parts.slice(1).join('：');
+                styleHtml += `<div class="style-label">${escapeHtml(label)}：</div><div class="style-value">${escapeHtml(value)}</div>`;
+            } else if (line.trim()) {
+                styleHtml += `<div class="style-value">${escapeHtml(line)}</div>`;
+            }
+        }
+        
+        const footerMsg = `恭喜你进行了科学养娃的综合测评，我更想提醒您通过测评的目的是：了解自己，理解孩子，不被定义，成为更好的我们！相信：只要开始永远不晚，只要用心就有可能！好好学习《战略式家长》课程，这堂课不仅有理论，更有实操的工具和落地的方法，我们希望帮助千万家庭科学养娃，让家长优秀，让孩子卓越！让中国更幸福！`;
+        
+        const resultHtml = `
+            <div class="content-pad result-section">
+                <div class="result-type">
+                    <div class="main-type-text">${escapeHtml(parentTypeDisplay)}</div>
+                </div>
+                <div class="interpret-block">
+                    <div class="interpret-title">📖 维度深度解读</div>
+                    ${lettersHtml}
+                </div>
+                <div class="interpret-block">
+                    <div class="interpret-title">🌱 您的养娃风格</div>
+                    <div class="style-card">
+                        ${styleHtml}
+                    </div>
+                </div>
+                <div class="footer-message">
+                    ${escapeHtml(footerMsg)}
+                </div>
+                <button class="restart-btn" id="restartBtn">重新测评</button>
+            </div>
+        `;
+        appRoot.innerHTML = resultHtml;
+        document.getElementById('restartBtn')?.addEventListener('click', () => {
+            quizStarted = false;
+            answers = new Array(93).fill(null);
+            currentIndex = 0;
+            renderWelcome();
+        });
+    }
+    
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    renderWelcome();
+</script>
+</body>
+</html>
